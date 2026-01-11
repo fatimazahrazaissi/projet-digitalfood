@@ -1,0 +1,27 @@
+{
+  "name": "digital-food---2",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fatimazahrazaissi/digitalfood.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/fatimazahrazaissi/digitalfood/issues"
+  },
+  "homepage": "https://github.com/fatimazahrazaissi/digitalfood#readme",
+  "dependencies": {
+    "body-parser": "^2.2.2",
+    "express": "^5.2.1",
+    "mysql2": "^3.16.0"
+  }
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Passer la commande</title>
+<style>
+body { font-family: sans-serif; max-width: 500px; margin: 50px auto; padding: 20px; border: 1px solid #ddd; border-radius: 10px; }
+input, textarea { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; }
+button { width: 100%; padding: 15px; background: #27ae60; color: white; border: none; font-size: 1.1em; cursor: pointer; }
+</style>
+</head>
+<body>
+<h2>Détails de livraison</h2>
+<form id="order-form">
+    <input type="text" name="nom" placeholder="Votre Nom" required>
+    <input type="text" name="prenom" placeholder="Votre Prénom" required>
+    <input type="tel" name="tel" placeholder="Téléphone" required>
+    <textarea name="adresse" placeholder="Adresse complète" required></textarea>
+    <p>Total à payer : <strong id="display-total"></strong> dh</p>
+    <button type="submit">Confirmer la commande</button>
+</form>
+
+<script>
+const cart = JSON.parse(localStorage.getItem('finalCart')) || {};
+let total = 0;
+for(let id in cart) total += cart[id].qty * cart[id].price;
+document.getElementById('display-total').innerText = total.toFixed(2);
+
+document.getElementById('order-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    const formData = {
+        nom: this.nom.value,
+        prenom: this.prenom.value,
+        tel: this.tel.value,
+        adresse: this.adresse.value,
+        total_amount: total.toFixed(2),
+        cart_data: JSON.stringify(cart)
+    };
+    fetch('/api/confirm-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.success){
+            alert(data.message);
+            localStorage.removeItem('finalCart');
+            window.location.href = '/';
+        } else {
+            alert('Erreur lors de la commande');
+        }
+    });
+});
+</script>
+</body>
+</html>
