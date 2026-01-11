@@ -1,11 +1,11 @@
-// server.js
+
 const express = require('express');
 const mysql = require('mysql2/promise');
 const bodyParser = require('body-parser');
 const app = express();
 const port = 3000;
 
-app.use(express.static('public')); // dossier pour HTML/CSS/JS/images
+app.use(express.static('public')); 
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(bodyParser.json());
 
@@ -13,7 +13,7 @@ app.use(bodyParser.json());
 const dbConfig = {
     host: 'localhost',
     user: 'root',
-    password: '20052005', // change selon ton mot de passe
+    password: '20052005', 
     database: 'food_db'
 };
 
